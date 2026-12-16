@@ -7,10 +7,12 @@ compose — Module 2's ranked target list feeds Module 3, and the Part II labs
 
 ## Capstone → [`capstone/`](capstone/README.md)
 
-**Question:** does the Part I 15-gene colon-cancer signature measure tumour biology, or mostly how much
-normal stroma, muscle and immune tissue each sample contains? And does a prognostic gene set derived
-directly from survival do better? All on real TCGA-COAD data (455 tumours, 102 deaths). Start at
-[capstone/README.md](capstone/README.md) for the run order, file list, results and reproduction notes.
+In my capstone I asked whether the Part I 15-gene colon-cancer signature measures tumour biology.
+The alternative is that it mostly measures how much normal stroma, muscle and immune tissue each
+sample contains. I also asked whether
+a prognostic gene set derived directly from survival does better. I used only real TCGA-COAD data
+(455 tumours, 102 deaths). [capstone/README.md](capstone/README.md) has the run order, file list,
+results and reproduction notes.
 
 ## Repository layout
 
