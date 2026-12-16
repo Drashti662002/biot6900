@@ -1,6 +1,6 @@
 """Capstone Phase 2, section 5b: formal P1 test (diagnostic genes vs the Cox p-value distribution).
 
-Reads  capstone/results/cox_univariate.csv, modules/module 12 /data/cohort.csv
+Reads  capstone/results/cox_univariate.csv, modules/module12/data/cohort.csv
 Writes capstone/results/03_p1_formal.log
 """
 from pathlib import Path
@@ -31,7 +31,7 @@ log(f"[5b] Mann-Whitney U, two-sided, Cox p of the {len(t12)} vs all {n} genes: 
 log(f"[5b] median Cox p: diagnostic {len(t12)} = {t12['p'].median():.4f}; all {n} = {cox['p'].median():.4f}")
 log("[5b] note: the comparison set (all genes) contains the 12, as specified")
 
-coh = pd.read_csv(ROOT / "modules/module 12 /data/cohort.csv")
+coh = pd.read_csv(ROOT / "modules/module12/data/cohort.csv")
 log(f"[5b] {len(FILTERED)} of 15 not testable (expression filter log2(TPM+1) > 1 in >= 25% of tumours):")
 for g in FILTERED:
     x = coh[g]

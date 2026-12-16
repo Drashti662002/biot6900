@@ -3,7 +3,7 @@
 Reads (unchanged):
   shared/module2_omics/raw/TCGA-COAD.star_tpm.tsv.gz   log2(TPM+1), Ensembl rows, aliquot-barcode columns
   shared/module2_omics/raw/gencode.v36.probemap         Ensembl -> symbol
-  modules/module 12 /data/cohort.csv                    455 patients, OS in months
+  modules/module12/data/cohort.csv                    455 patients, OS in months
 Writes:
   capstone/data/analysis_matrix.parquet                 rows = patients, cols = time, event, genes
   capstone/results/01_build_matrix.log
@@ -14,7 +14,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "shared/module2_omics/raw"
-COHORT = ROOT / "modules/module 12 /data/cohort.csv"
+COHORT = ROOT / "modules/module12/data/cohort.csv"
 OUT_DATA = ROOT / "capstone/data"
 OUT_RES = ROOT / "capstone/results"
 OUT_DATA.mkdir(parents=True, exist_ok=True)

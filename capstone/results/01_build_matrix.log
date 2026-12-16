@@ -4,7 +4,7 @@
 [matrix] sample-type code (barcode chars 14-15) counts: {'01': 471, '11': 41, '02': 1, '06': 1} (01 = primary tumour, 11 = solid tissue normal)
 [matrix] after Ensembl->symbol (highest-mean ID kept per symbol): 59427 symbols
 [tumour] dropped 41 normal (-11) and 2 other (-02/-06) aliquots; 471 primary-tumour aliquots remain
-[cohort] /Users/drashtibhanushali/biot6900/modules/module 12 /data/cohort.csv: 455 rows, columns = ['patient', 'time', 'event', 'age', 'stage', 'CA2', 'DES', 'PTN', 'HSPB6', 'BCHE', 'CFL2', 'GREM2', 'PRPH', 'TSPAN7', 'B3GALT5', 'CR2', 'COLEC12', 'MRGPRF', 'CP', 'GNAO1']
+[cohort] /Users/drashtibhanushali/biot6900/modules/module12/data/cohort.csv: 455 rows, columns = ['patient', 'time', 'event', 'age', 'stage', 'CA2', 'DES', 'PTN', 'HSPB6', 'BCHE', 'CFL2', 'GREM2', 'PRPH', 'TSPAN7', 'B3GALT5', 'CR2', 'COLEC12', 'MRGPRF', 'CP', 'GNAO1']
 [cohort] ID column 'patient' (12-char participant barcode); events = 102; duplicated patients = 0; time<=0 = 21
 [match] rule: aliquot barcode truncated to 12 chars (e.g. TCGA-AA-3521-01A -> TCGA-AA-3521)
 [match] participants with >1 primary-tumour aliquot: 13 (26 aliquots): ['TCGA-A6-2672-01A', 'TCGA-A6-2672-01B', 'TCGA-A6-2674-01A', 'TCGA-A6-2674-01B', 'TCGA-A6-2677-01A', 'TCGA-A6-2677-01B', 'TCGA-A6-2684-01A', 'TCGA-A6-2684-01C', 'TCGA-A6-3809-01A', 'TCGA-A6-3809-01B', 'TCGA-A6-3810-01A', 'TCGA-A6-3810-01B', 'TCGA-A6-5656-01A', 'TCGA-A6-5656-01B', 'TCGA-A6-5659-01A', 'TCGA-A6-5659-01B', 'TCGA-A6-5661-01A', 'TCGA-A6-5661-01B', 'TCGA-A6-5665-01A', 'TCGA-A6-5665-01B', 'TCGA-A6-6650-01A', 'TCGA-A6-6650-01B', 'TCGA-A6-6780-01A', 'TCGA-A6-6780-01B', 'TCGA-A6-6781-01A', 'TCGA-A6-6781-01B']

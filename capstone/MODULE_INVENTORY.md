@@ -89,7 +89,7 @@ Read-only survey, 2026-12-16. Sources: saved notebook outputs, READMEs, reports,
 - **Incomplete:** `data/brca_multimodal.npz` missing; all results synthetic.
 
 ## Module 12 — Clinical trial analysis (COAD)
-- **Path:** `modules/module 12 /` (trailing space).
+- **Path:** `modules/module12/` (renamed from `modules/module 12 ` in Phase 4).
 - **Files:** `BIOT6900_Module12_Graded_ClinicalTrials.ipynb` (executed), Toy and Real notebooks (unexecuted), `data/cohort.csv` (455 × 20), `ctgov_cache.csv` (600 trials), `module12_km.png`, `module12_accrual.png`, `README.md`, `Module12 report.pdf`.
 - **Did:** Scored 455 TCGA-COAD tumours with the 15-gene signature (minus mean z), with OS from the GDC API. Tested tertiles by log-rank; sized a stratified phase III trial; pulled the ClinicalTrials.gov landscape; simulated accrual.
 - **Outputs:** 102 events, median follow-up 26.0 months. Log-rank p = 0.1024; tertile n/deaths 152/40, 151/26, 152/36. HR 0.75 → 380 events, 1,802 patients, 57 sites (95th-percentile accrual 35.5 months).

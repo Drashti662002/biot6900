@@ -1,7 +1,7 @@
 """Capstone Phase 2, sections 6b-6d: reproduce the Module 12 score, correlate with ESTIMATE (P2),
 and per-gene / sub-score drivers (P2b).
 
-Reads  modules/module 12 /data/cohort.csv, capstone/results/estimate_scores.csv,
+Reads  modules/module12/data/cohort.csv, capstone/results/estimate_scores.csv,
        capstone/data/analysis_matrix.parquet, capstone/results/prognostic_set.txt
 Writes capstone/results/signature_scores.csv, capstone/results/p2b_per_gene.csv,
        capstone/results/05_signature_purity.log,
@@ -35,7 +35,7 @@ def log(*a):
 z = lambda d: (d - d.mean()) / d.std(ddof=0)
 
 # ---- 6b: reproduce Module 12 score from cohort.csv's 15 columns --------------
-coh = pd.read_csv(ROOT / "modules/module 12 /data/cohort.csv").dropna(subset=["time", "event"])
+coh = pd.read_csv(ROOT / "modules/module12/data/cohort.csv").dropna(subset=["time", "event"])
 coh = coh.set_index("patient")
 coh["signature"] = -z(coh[SIG15]).mean(axis=1)
 tert = pd.qcut(coh["signature"], 3, labels=["low", "intermediate", "high"])
