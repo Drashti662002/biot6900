@@ -5,6 +5,13 @@ adenocarcinoma (COAD)**. Every module uses the same disease, so the modules
 compose — Module 2's ranked target list feeds Module 3, and the Part II labs
 (5–8) are synthesised in the two portfolio deliverables.
 
+## Capstone → [`capstone/`](capstone/README.md)
+
+**Question:** does the Part I 15-gene colon-cancer signature measure tumour biology, or mostly how much
+normal stroma, muscle and immune tissue each sample contains? And does a prognostic gene set derived
+directly from survival do better? All on real TCGA-COAD data (455 tumours, 102 deaths). Start at
+[capstone/README.md](capstone/README.md) for the run order, file list, results and reproduction notes.
+
 ## Repository layout
 
 Each module is a self-contained folder. **Open notebooks from inside their own

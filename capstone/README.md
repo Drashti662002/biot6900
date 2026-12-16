@@ -104,13 +104,33 @@ Every script writes a matching `results/NN_*.log` with all printed numbers. All 
 
 ## What did not run, and limits on reproduction
 
-- **Two inputs are not in the repository.** These are the raw TCGA-COAD matrix plus probemap (step 1) and the ESM C embeddings (step 7). They are gitignored because of size (135 MB; 58 MB of embeddings), so a fresh clone cannot run steps 1 or 7 without restoring them. The clean-clone test below lists exactly what fails.
+- **Two inputs are not in the repository.** These are the raw TCGA-COAD matrix plus probemap (step 1) and the ESM C embeddings (step 7). They are gitignored because of size (135 MB matrix; 41 MB for the two embedding files step 7 reads), so a fresh clone cannot run steps 1 or 7 without restoring them. The clean-clone test below lists exactly what fails.
 - **Module 3's data-pack zip is gitignored**, so the embeddings come only from the Canvas download.
 - **The MD Anderson check covers 190 of 455 patients.** Its table uses the older RNA-Seq V2 data.
 - **No sex variable.** The cohort file has none, so the adjusted models use age and stage only.
 - **Most knowledge-graph edges are hand-entered.** 45 of the Module 7 graph's 61 edges were typed in by hand, not queried from Reactome, ChEMBL or HPO, and the figure caption says so. Compartment labels are data-derived from ESTIMATE correlations. "Neural" cannot be derived from those scores and is left empty.
 - **One cohort only.** All analyses use TCGA-COAD tumours; there is no external validation cohort.
 
-## Clean-clone test
+## Clean-clone test (2026-12-16)
 
-_Filled in after the test; see below._
+The test used a fresh `git clone -b capstone` from GitHub (commit 6b27993) and a new Python 3.11.16 venv with only `pip install -r capstone/requirements.txt`. The install succeeded at the pinned versions. Each script was then run in order:
+
+| Step | Result | Cause |
+|---|---|---|
+| 01_build_matrix | **fails** | `shared/module2_omics/raw/TCGA-COAD.star_tpm.tsv.gz` is not in the repository (gitignored, 135 MB) |
+| 02_cox_univariate | **fails** | needs `analysis_matrix.parquet` from step 1 |
+| 03_p1_formal | runs | reads committed `results/cox_univariate.csv` and `cohort.csv`; output identical |
+| 04_estimate | **fails** | needs `analysis_matrix.parquet` |
+| 05_signature_purity | **fails** | needs `analysis_matrix.parquet` |
+| 06_cox_purity | runs | reads committed `results/signature_scores.csv`; output identical |
+| 07_tractability | **fails** | `shared/module3_pack/panel_emb_main.npy` (ESM C embeddings) not in the repository (gitignored; Module 3 data pack) |
+| 08_knowledge_graph | **fails** | needs `analysis_matrix.parquet` |
+| 09_risk_score | **fails** | needs `analysis_matrix.parquet` |
+| 10_stage_adjusted | runs | output identical to the printed precision; the CSV differs only in the 16th significant digit (pip vs conda numpy builds) |
+| 11_random_signature_null | **fails** | needs `analysis_matrix.parquet` |
+
+**Summary:** 3 of 11 steps run from a clean clone. All 8 failures come from two inputs that are not in the repository:
+- the raw TCGA-COAD expression matrix plus `gencode.v36.probemap`, which step 1 needs and every step that reads `analysis_matrix.parquet` then depends on;
+- the ESM C embeddings, needed by step 7.
+
+With those two restored to the paths above, all 11 steps run in about 2 minutes. That was checked in the original working copy, with byte-identical results.
