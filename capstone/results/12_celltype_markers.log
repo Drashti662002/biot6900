@@ -1,0 +1,88 @@
+[1] Fibroblasts: 171 markers, 153 found in the 18601-gene matrix (89%)
+[1] Smooth muscle: 82 markers, 72 found in the 18601-gene matrix (88%)
+[1] Endothelium: 187 markers, 165 found in the 18601-gene matrix (88%)
+[1] Macrophages: 128 markers, 122 found in the 18601-gene matrix (95%)
+[1] T cells: 95 markers, 87 found in the 18601-gene matrix (92%)
+[1] B cells: 98 markers, 83 found in the 18601-gene matrix (85%)
+[1] Epithelium: 127 markers, 101 found in the 18601-gene matrix (80%)
+[1] source: PanglaoDB (Franzen et al., Database 2019), human entries; not colon-specific. No cell type was dropped: PanglaoDB has a list for all seven.
+[1] genes in more than one list: 68
+[1] diagnostic 15 genes that are themselves markers in a list (their rho with that score is partly circular): {'DES': ['Smooth muscle'], 'HSPB6': ['Smooth muscle'], 'CR2': ['B cells']}
+[1] top-20 prognostic genes that are themselves markers in a list (their rho with that score is partly circular): {'ENO3': ['Fibroblasts']}
+[2] method: ESTIMATE single-sample enrichment (estimate_ssgsea.estimate_es, rank-normalised, weight^0.25, summed running difference), one score per found-marker list per tumour, on the 18,601-gene matrix
+[2] scored 455 tumours x 7 cell types
+[3] sanity: Fibroblasts vs ESTIMATE stromal: rho = 0.950, p = 1.98e-230 -> PASS
+[3] sanity: Smooth muscle vs ESTIMATE stromal: rho = 0.854, p = 2.17e-130 -> PASS
+[3] sanity: T cells vs ESTIMATE immune: rho = 0.948, p = 5.71e-227 -> PASS
+[3] sanity: B cells vs ESTIMATE immune: rho = 0.914, p = 5.82e-180 -> PASS
+[3] sanity check passed
+[3] for context, every cell-type score vs ESTIMATE stromal / immune (Spearman rho): Fibroblasts 0.95 / 0.66; Smooth muscle 0.85 / 0.50; Endothelium 0.86 / 0.66; Macrophages 0.86 / 0.95; T cells 0.66 / 0.95; B cells 0.66 / 0.91; Epithelium 0.26 / 0.40
+[4.1] diagnostic 15 x cell-type scores, Spearman rho and p (n = 455):
+   gene  Fibroblasts rho  Fibroblasts p  Smooth muscle rho  Smooth muscle p  Endothelium rho  Endothelium p  Macrophages rho  Macrophages p  T cells rho  T cells p  B cells rho  B cells p  Epithelium rho  Epithelium p
+    CA2           0.0736          0.117             0.0282            0.549            0.162       0.000522             0.26       1.73e-08        0.299   7.51e-11        0.368   4.72e-16           0.567      4.73e-40
+    DES            0.513       6.07e-32              0.736         8.34e-79            0.525       1.41e-33            0.311       1.22e-11        0.157    0.00076        0.183   8.73e-05          0.0514         0.274
+    PTN            0.644       9.95e-55              0.636         5.48e-53            0.576       1.23e-41            0.378       6.79e-17        0.247   9.26e-08        0.281   1.05e-09           0.236      3.62e-07
+  HSPB6            0.465       9.08e-26              0.612         4.66e-48            0.492       4.02e-29            0.298       9.02e-11        0.201   1.62e-05        0.196   2.63e-05          -0.105        0.0253
+   BCHE             0.58       2.71e-42              0.616          7.3e-49            0.539       1.05e-35            0.375       1.12e-16        0.187   6.07e-05        0.221   1.84e-06          0.0874        0.0625
+   CFL2            0.529       3.83e-34              0.554         5.35e-38            0.479       1.92e-27            0.455       1.22e-24        0.249   7.34e-08        0.284   7.09e-10           0.131       0.00506
+  GREM2            0.525       1.18e-33              0.662          1.1e-58            0.495       1.55e-29            0.268       5.98e-09        0.156   0.000865        0.247   9.56e-08           0.124       0.00784
+   PRPH            0.348       2.28e-14              0.426          1.6e-21            0.324       1.43e-12            0.266        8.2e-09         0.23   7.09e-07         0.24   2.09e-07           0.118        0.0115
+ TSPAN7           0.0134          0.776             0.0777           0.0979           0.0755          0.108          -0.0566          0.228      -0.0846     0.0713      -0.0115      0.807         -0.0179         0.704
+B3GALT5            0.132         0.0047             0.0635            0.176            0.214        4.1e-06            0.204       1.16e-05        0.198   2.01e-05         0.27   5.18e-09           0.594      8.43e-45
+    CR2            0.342       5.79e-14              0.294         1.67e-10            0.349       1.68e-14            0.415       2.34e-20         0.46   3.71e-25        0.577   9.59e-42           0.306      2.47e-11
+COLEC12             0.81      5.22e-107              0.724         6.27e-75            0.717        6.6e-73            0.776       1.56e-92        0.549   2.98e-37        0.575   1.78e-41           0.286       5.3e-10
+ MRGPRF            0.865      5.84e-138              0.895        6.28e-161            0.808       3.1e-106             0.61       1.01e-47        0.444   2.06e-23        0.442   3.31e-23           0.195      2.74e-05
+     CP            0.515       3.19e-32              0.427         1.32e-21            0.474       7.82e-27            0.612       4.45e-48        0.523   2.54e-33        0.536   3.73e-35           0.294      1.58e-10
+  GNAO1            0.753       3.28e-84               0.84        4.31e-122            0.745       1.12e-81            0.511       1.11e-31         0.37    3.3e-16        0.436   1.41e-22           0.158       0.00071
+[4.2] diagnostic 15, strongest association and call:
+   gene section7_compartment  top_celltype  top_rho second_celltype  second_rho          call call_compartment  agreement                                                     reason
+    CA2           epithelium    Epithelium    0.567         B cells       0.368    Epithelium       epithelium      agree                                                           
+    DES        stroma/muscle Smooth muscle    0.736     Endothelium       0.525 Smooth muscle    stroma/muscle      agree                                                           
+    PTN        stroma/muscle   Fibroblasts    0.644   Smooth muscle       0.636    unassigned                  unassigned top two within 0.05 (Fibroblasts 0.64, Smooth muscle 0.64)
+  HSPB6        stroma/muscle Smooth muscle    0.612     Endothelium       0.492 Smooth muscle    stroma/muscle      agree                                                           
+   BCHE        stroma/muscle Smooth muscle    0.616     Fibroblasts        0.58    unassigned                  unassigned top two within 0.05 (Smooth muscle 0.62, Fibroblasts 0.58)
+   CFL2        stroma/muscle Smooth muscle    0.554     Fibroblasts       0.529    unassigned                  unassigned top two within 0.05 (Smooth muscle 0.55, Fibroblasts 0.53)
+  GREM2        stroma/muscle Smooth muscle    0.662     Fibroblasts       0.525 Smooth muscle    stroma/muscle      agree                                                           
+   PRPH           epithelium Smooth muscle    0.426     Fibroblasts       0.348 Smooth muscle    stroma/muscle   disagree                                                           
+ TSPAN7           epithelium Smooth muscle   0.0777     Endothelium      0.0755    unassigned                  unassigned                                        top rho 0.08 <= 0.2
+B3GALT5           epithelium    Epithelium    0.594         B cells        0.27    Epithelium       epithelium      agree                                                           
+    CR2               immune       B cells    0.577         T cells        0.46       B cells           immune      agree                                                           
+COLEC12        stroma/muscle   Fibroblasts     0.81     Macrophages       0.776    unassigned                  unassigned   top two within 0.05 (Fibroblasts 0.81, Macrophages 0.78)
+ MRGPRF        stroma/muscle Smooth muscle    0.895     Fibroblasts       0.865    unassigned                  unassigned top two within 0.05 (Smooth muscle 0.90, Fibroblasts 0.87)
+     CP               immune   Macrophages    0.612         B cells       0.536   Macrophages           immune      agree                                                           
+  GNAO1        stroma/muscle Smooth muscle     0.84     Fibroblasts       0.753 Smooth muscle    stroma/muscle      agree                                                           
+[4.3] diagnostic 15 vs section 7: agree 8, disagree 1, unassigned 6
+[4.3] disagree: [['PRPH', 'epithelium', 'Smooth muscle']]
+[4.3] unassigned: [['PTN', 'stroma/muscle', 'top two within 0.05 (Fibroblasts 0.64, Smooth muscle 0.64)'], ['BCHE', 'stroma/muscle', 'top two within 0.05 (Smooth muscle 0.62, Fibroblasts 0.58)'], ['CFL2', 'stroma/muscle', 'top two within 0.05 (Smooth muscle 0.55, Fibroblasts 0.53)'], ['TSPAN7', 'epithelium', 'top rho 0.08 <= 0.2'], ['COLEC12', 'stroma/muscle', 'top two within 0.05 (Fibroblasts 0.81, Macrophages 0.78)'], ['MRGPRF', 'stroma/muscle', 'top two within 0.05 (Smooth muscle 0.90, Fibroblasts 0.87)']]
+[4.3] CP: section 7 immune; top Macrophages 0.612, second B cells 0.536; call Macrophages (agree)
+[4.3] TSPAN7: section 7 epithelium; top Smooth muscle 0.078, second Endothelium 0.075; call unassigned (unassigned)
+[4.3] PRPH: section 7 epithelium; top Smooth muscle 0.426, second Fibroblasts 0.348; call Smooth muscle (disagree)
+[4.3] GNAO1: section 7 stroma/muscle; top Smooth muscle 0.840, second Fibroblasts 0.753; call Smooth muscle (agree)
+[4.3] PRPH and GNAO1: there is no neuronal marker list here, so a neuronal identity cannot be tested.
+[4.4] top-20 prognostic, strongest association and call:
+      gene section7_compartment  top_celltype  top_rho second_celltype  second_rho       call call_compartment  agreement                                                     reason
+AP003555.1           epithelium   Fibroblasts    0.271     Macrophages       0.266 unassigned                  unassigned   top two within 0.05 (Fibroblasts 0.27, Macrophages 0.27)
+     UPK3B           epithelium    Epithelium    0.108     Endothelium      0.0641 unassigned                  unassigned                                        top rho 0.11 <= 0.2
+AL360181.1           epithelium Smooth muscle  -0.0681     Fibroblasts     -0.0939 unassigned                  unassigned                                       top rho -0.07 <= 0.2
+AL645608.7           epithelium   Endothelium    0.164     Fibroblasts       0.155 unassigned                  unassigned                                        top rho 0.16 <= 0.2
+    RNF224           epithelium Smooth muscle  -0.0195     Fibroblasts     -0.0245 unassigned                  unassigned                                       top rho -0.02 <= 0.2
+   ANKRD24           epithelium Smooth muscle   0.0254     Fibroblasts     -0.0251 unassigned                  unassigned                                        top rho 0.03 <= 0.2
+     GABRD           epithelium Smooth muscle    0.464     Endothelium       0.452 unassigned                  unassigned top two within 0.05 (Smooth muscle 0.46, Endothelium 0.45)
+    IL20RB           epithelium   Fibroblasts   0.0925   Smooth muscle      0.0666 unassigned                  unassigned                                        top rho 0.09 <= 0.2
+   KRT8P12           epithelium Smooth muscle   0.0481     Fibroblasts    -0.00651 unassigned                  unassigned                                        top rho 0.05 <= 0.2
+   BANF1P2           epithelium Smooth muscle   -0.051     Fibroblasts      -0.109 unassigned                  unassigned                                       top rho -0.05 <= 0.2
+AL162586.1           epithelium   Fibroblasts   0.0972   Smooth muscle      0.0925 unassigned                  unassigned                                        top rho 0.10 <= 0.2
+      ENO3           epithelium   Fibroblasts  -0.0349         T cells     -0.0427 unassigned                  unassigned                                       top rho -0.03 <= 0.2
+ LINC02474           epithelium   Macrophages   0.0929     Fibroblasts      0.0876 unassigned                  unassigned                                        top rho 0.09 <= 0.2
+AC010973.2           epithelium    Epithelium   -0.155         T cells      -0.157 unassigned                  unassigned                                       top rho -0.15 <= 0.2
+      MC1R           epithelium Smooth muscle    0.167     Fibroblasts       0.149 unassigned                  unassigned                                        top rho 0.17 <= 0.2
+    ATP2A1           epithelium       T cells  -0.0799         B cells      -0.105 unassigned                  unassigned                                       top rho -0.08 <= 0.2
+AC016876.1           epithelium   Endothelium    0.263   Smooth muscle        0.23 unassigned                  unassigned top two within 0.05 (Endothelium 0.26, Smooth muscle 0.23)
+AP006621.3           epithelium Smooth muscle   -0.193     Fibroblasts      -0.221 unassigned                  unassigned                                       top rho -0.19 <= 0.2
+AL031777.1           epithelium Smooth muscle   0.0369     Fibroblasts      0.0358 unassigned                  unassigned                                        top rho 0.04 <= 0.2
+ MIR4713HG           epithelium Smooth muscle   0.0285     Fibroblasts      0.0163 unassigned                  unassigned                                        top rho 0.03 <= 0.2
+[4.4] top-20 prognostic vs section 7 (all 20 were 'epithelium', i.e. correlates with neither): agree 0, disagree 0, unassigned 20
+[4.4] top-20 calls: {'unassigned': 20}; top cell type regardless of call: {'Smooth muscle': 10, 'Fibroblasts': 4, 'Epithelium': 2, 'Endothelium': 2, 'Macrophages': 1, 'T cells': 1}
+[4.4] top-20 top rho: median 0.042, range -0.193 to 0.464
+[4.5] unassigned genes (rule: top rho <= 0.2, or top two within 0.05): 26 of 35
+[5] figure: /Users/drashtibhanushali/biot6900/capstone/figures/celltype_marker_heatmap.png

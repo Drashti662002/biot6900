@@ -1,0 +1,90 @@
+# Cell type: Smooth muscle cells (PanglaoDB cell-type label)
+# Source: PanglaoDB marker table, PanglaoDB_markers_27_Mar_2020.tsv.gz,
+#   https://panglaodb.se/markers/PanglaoDB_markers_27_Mar_2020.tsv.gz (downloaded 2026-12-16)
+# Citation: Franzen O, Gan LM, Bjorkegren JLM. PanglaoDB: a web server for exploration of mouse and
+#   human single-cell RNA sequencing data. Database (Oxford) 2019;2019:baz046. doi:10.1093/database/baz046
+# Selection: every row with this cell type whose species column contains 'Hs' (human); no other filter.
+# Not colon-specific: PanglaoDB lists are pooled across tissues.
+# 82 genes
+AAED1
+ACKR3
+ACTA2
+ACTC1
+ACTG2
+ADAMDEC1
+AKT2
+ANGPT1
+ANKRD1
+AOC3
+BGN
+CNN1
+CRABP1
+DES
+DMPK
+EHD2
+FABP4
+FAS
+FBLN5
+FHL2
+GJA4
+GJC1
+HEXIM1
+HHIP
+HSPB6
+ITGA1
+ITGA8
+ITGA9
+JPH2
+KAT2B
+KCNAB1
+KCNMB1
+KIF1C
+LAMB2
+LGR6
+LMO7
+LMOD1
+LOX
+MAP3K7CL
+MFAP5
+MRVI1
+MSRB3
+MUSTN1
+MYH11
+MYH6
+MYL9
+MYLK
+MYLK4
+NEXN
+NF2
+NOTCH3
+NOV
+NOX4
+NRP2
+OBSCN
+OGN
+OTUD1
+PCP4L1
+PDE4DIP
+PDGFD
+PLN
+RASL12
+RBPMS2
+RGS5
+RPRM
+RRAD
+SEC24D
+SH3BGR
+SLC38A11
+SMOC1
+SMTN
+SNCG
+SOD3
+SPEG
+SPON2
+SSPN
+TAGLN
+TCF21
+VASN
+WFDC1
+WWP2
+ZBTB44
