@@ -1,0 +1,20 @@
+[6] stromal signature: 141 genes, 126 found in the 18601-gene matrix; missing: ['ABCA6', 'ARHGAP28', 'ATP8B4', 'FMO1', 'GIMAP5', 'GPR124', 'IGF1', 'ITIH3', 'LPPR4', 'ODZ4', 'RUNX1T1', 'TNN', 'TXNDC3', 'WISP1', 'ZFPM2']
+[6] immune signature: 141 genes, 135 found in the 18601-gene matrix; missing: ['CLEC4A', 'FYB', 'IFI30', 'KLRK1', 'PTPRCAP', 'PVRIG']
+[6] scored 455 patients on 18601 genes
+[6] summary:
+       stromal  immune  estimate
+count    455.0   455.0     455.0
+mean     130.9  1975.0    2105.9
+std     1709.7  1421.5    2963.0
+min    -4361.8 -1377.3   -5485.6
+25%    -1022.0   944.1     -26.8
+50%      140.0  2036.7    2228.8
+75%     1268.0  2883.2    4101.7
+max     5136.0  6489.3   10781.6
+[6a] MD Anderson table: 263 rows, sample types {'01': 263}
+[6a] duplicated participants among -01 rows: 0
+[6a] matched by 12-char barcode: 190 of 455 patients
+[6a] Spearman recomputed stromal vs MD Anderson Stromal_score: rho = 0.982, p = 3.44e-138, n = 190
+[6a] Spearman recomputed immune vs MD Anderson Immune_score: rho = 0.978, p = 1.1e-130, n = 190
+[6a] Spearman recomputed estimate vs MD Anderson ESTIMATE_score: rho = 0.981, p = 1.13e-135, n = 190
+[6a] note: MD Anderson scores come from TCGA RNA-Seq V2 (RSEM, the legacy pipeline) after ESTIMATE's 10,412 common-gene filter; ours come from GDC STAR TPM on 18,601 genes, so absolute values are not comparable
