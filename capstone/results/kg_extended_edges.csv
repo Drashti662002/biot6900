@@ -1,0 +1,111 @@
+src,dst,rel,confidence,pvalue,source
+Colon adenocarcinoma,Hematochezia,HAS_PHENOTYPE,low,,HPO
+Colon adenocarcinoma,Abdominal pain,HAS_PHENOTYPE,low,,HPO
+Colon adenocarcinoma,Iron deficiency anemia,HAS_PHENOTYPE,low,,HPO
+Colon adenocarcinoma,Weight loss,HAS_PHENOTYPE,low,,HPO
+Colon adenocarcinoma,Constipation,HAS_PHENOTYPE,low,,HPO
+CA2,Colon adenocarcinoma,ASSOCIATED_WITH,medium,,multi-omics (TCGA/CPTAC)
+CA2,Carbon dioxide hydration,PARTICIPATES_IN,low,,Reactome
+CA2,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+DES,Colon adenocarcinoma,ASSOCIATED_WITH,medium,,multi-omics (TCGA/CPTAC)
+DES,Smooth muscle contraction,PARTICIPATES_IN,low,,Reactome
+DES,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+CR2,Colon adenocarcinoma,ASSOCIATED_WITH,medium,,multi-omics (TCGA/CPTAC)
+CR2,Complement cascade,PARTICIPATES_IN,low,,Reactome
+CR2,immune,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+MYH11,Colon adenocarcinoma,ASSOCIATED_WITH,medium,,multi-omics (TCGA/CPTAC)
+MYH11,Smooth muscle contraction,PARTICIPATES_IN,low,,Reactome
+MYH11,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+KRAS,Colon adenocarcinoma,ASSOCIATED_WITH,high,,somatic mutation (CPTAC)
+KRAS,EGFR-RAS-MAPK signaling,PARTICIPATES_IN,low,,Reactome
+KRAS,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+BRAF,Colon adenocarcinoma,ASSOCIATED_WITH,high,,somatic mutation (CPTAC)
+BRAF,EGFR-RAS-MAPK signaling,PARTICIPATES_IN,low,,Reactome
+BRAF,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+EGFR,Colon adenocarcinoma,ASSOCIATED_WITH,low,,pharmacology
+EGFR,EGFR-RAS-MAPK signaling,PARTICIPATES_IN,low,,Reactome
+EGFR,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+VEGFA,Colon adenocarcinoma,ASSOCIATED_WITH,low,,pharmacology
+VEGFA,VEGF signaling / angiogenesis,PARTICIPATES_IN,low,,Reactome
+VEGFA,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+TYMS,Colon adenocarcinoma,ASSOCIATED_WITH,low,,pharmacology
+TYMS,Nucleotide synthesis & DNA replication,PARTICIPATES_IN,low,,Reactome
+TYMS,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+TOP1,Colon adenocarcinoma,ASSOCIATED_WITH,low,,pharmacology
+TOP1,Nucleotide synthesis & DNA replication,PARTICIPATES_IN,low,,Reactome
+TOP1,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+PTGS2,Colon adenocarcinoma,ASSOCIATED_WITH,low,,pharmacology
+PTGS2,Prostaglandin synthesis,PARTICIPATES_IN,low,,Reactome
+PTGS2,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+MYC,Colon adenocarcinoma,ASSOCIATED_WITH,high,1.9999999999999998e-122,GWAS
+MYC,WNT/beta-catenin signaling,PARTICIPATES_IN,low,,Reactome
+MYC,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+SMAD7,Colon adenocarcinoma,ASSOCIATED_WITH,high,3.0000000000000003e-30,GWAS
+SMAD7,TGF-beta/BMP signaling,PARTICIPATES_IN,low,,Reactome
+SMAD7,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+BMP4,Colon adenocarcinoma,ASSOCIATED_WITH,high,8e-10,GWAS
+BMP4,TGF-beta/BMP signaling,PARTICIPATES_IN,low,,Reactome
+BMP4,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+TCF7L2,Colon adenocarcinoma,ASSOCIATED_WITH,high,7e-20,GWAS
+TCF7L2,WNT/beta-catenin signaling,PARTICIPATES_IN,low,,Reactome
+TCF7L2,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+Cetuximab,EGFR,TARGETS,high,,ChEMBL
+Panitumumab,EGFR,TARGETS,high,,ChEMBL
+Bevacizumab,VEGFA,TARGETS,high,,ChEMBL
+Encorafenib,BRAF,TARGETS,high,,ChEMBL
+Sotorasib,KRAS,TARGETS,high,,ChEMBL
+Adagrasib,KRAS,TARGETS,high,,ChEMBL
+Fluorouracil,TYMS,TARGETS,high,,ChEMBL
+Capecitabine,TYMS,TARGETS,high,,ChEMBL
+Irinotecan,TOP1,TARGETS,high,,ChEMBL
+Aspirin,PTGS2,TARGETS,high,,ChEMBL
+Acetazolamide,CA2,TARGETS,high,,ChEMBL
+rs6983267,MYC,OCCURS_IN,low,,GWAS Catalog (Module 6 PRS)
+rs4939827,SMAD7,OCCURS_IN,low,,GWAS Catalog (Module 6 PRS)
+rs4444235,BMP4,OCCURS_IN,low,,GWAS Catalog (Module 6 PRS)
+rs11196172,TCF7L2,OCCURS_IN,low,,GWAS Catalog (Module 6 PRS)
+KRAS G12D,KRAS,OCCURS_IN,high,,CPTAC somatic (Module 2)
+KRAS G12C,KRAS,OCCURS_IN,high,,CPTAC somatic (Module 2)
+BRAF V600E,BRAF,OCCURS_IN,high,,CPTAC somatic (Module 2)
+Ulcerative colitis,Hematochezia,HAS_PHENOTYPE,low,,HPO
+Ulcerative colitis,Abdominal pain,HAS_PHENOTYPE,low,,HPO
+Ulcerative colitis,Iron deficiency anemia,HAS_PHENOTYPE,low,,HPO
+IL23R,Ulcerative colitis,ASSOCIATED_WITH,high,5e-28,GWAS Catalog
+IL23R,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+JAK2,Ulcerative colitis,ASSOCIATED_WITH,high,1.9999999999999998e-25,GWAS Catalog
+JAK2,immune,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+IL12B,Ulcerative colitis,ASSOCIATED_WITH,high,1e-21,GWAS Catalog
+Ustekinumab,IL12B,TARGETS,high,,ChEMBL
+Tofacitinib,JAK2,TARGETS,high,,ChEMBL
+PTN,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+HSPB6,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+BCHE,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+CFL2,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+GREM2,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+PRPH,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+TSPAN7,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+B3GALT5,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+COLEC12,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+MRGPRF,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+CP,immune,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+GNAO1,stroma/muscle,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+AP003555.1,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+UPK3B,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+AL360181.1,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+AL645608.7,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+RNF224,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+ANKRD24,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+GABRD,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+IL20RB,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+KRT8P12,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+BANF1P2,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+AL162586.1,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+ENO3,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+LINC02474,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+AC010973.2,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+MC1R,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+ATP2A1,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+AC016876.1,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+AP006621.3,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+AL031777.1,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"
+MIR4713HG,epithelium,COMPARTMENT,data-derived,,"Spearman rho vs ESTIMATE stromal/immune, threshold 0.4"

@@ -1,0 +1,72 @@
+[2] Module 7 graph provenance: MIXED, mostly ILLUSTRATIVE (16/61 edges data-backed; Reactome/ChEMBL/HPO edges hand-entered, not queried)
+[2] rebuild: PageRank top node overall = Colon adenocarcinoma 0.1188; Module 7 printed gene nodes only
+[2] rebuild: 54 nodes, 61 edges (Module 7: 54 / 61); PageRank top gene KRAS 0.0377 (Module 7: KRAS 0.0377) -> REPRODUCED
+[2] rebuild communities: 10 (Module 7: 10); community with {CR2, DES, MYH11, Smooth muscle contraction, Colon adenocarcinoma}: REPRODUCED ['CR2', 'Colon adenocarcinoma', 'Complement cascade', 'Constipation', 'DES', 'MYH11', 'Smooth muscle contraction', 'Weight loss']
+[2] extension: +32 gene nodes (15 diagnostic, 3 already in Module 7: CA2, DES, CR2; 20 prognostic), +4 compartment nodes; COMPARTMENT edges 49; genes without expression in the tumour matrix (no compartment): ['IL12B']
+[2] extended graph: 90 nodes, 110 edges
+[2] compartment rule (data-derived, not curated): stroma/muscle if rho_stromal >= 0.4 and >= rho_immune; immune if rho_immune >= 0.4; otherwise epithelium. 'neural' cannot be derived from ESTIMATE scores and is left empty.
+[2] compartments by set:
+compartment  epithelium  immune  none  stroma/muscle
+set                                                 
+diagnostic            4       2     0              9
+module7              12       1     1              1
+prognostic           20       0     0              0
+[2] diagnostic 15:
+   gene  rho_stromal  rho_immune   compartment  cox_hr  cox_fdr
+    CA2       0.0904       0.298    epithelium   0.866    0.729
+    DES        0.504       0.227 stroma/muscle    1.07    0.909
+    PTN        0.591       0.309 stroma/muscle   0.926    0.895
+  HSPB6        0.434       0.241 stroma/muscle    1.04    0.948
+   BCHE        0.565       0.286 stroma/muscle     NaN      NaN
+   CFL2         0.58       0.365 stroma/muscle    1.08    0.887
+  GREM2        0.478       0.214 stroma/muscle    1.06    0.931
+   PRPH        0.339       0.263    epithelium     NaN      NaN
+ TSPAN7      -0.0177      -0.069    epithelium    1.05    0.941
+B3GALT5        0.103       0.226    epithelium    1.08    0.893
+    CR2         0.35        0.47        immune     1.1    0.839
+COLEC12        0.863       0.688 stroma/muscle     1.1    0.851
+ MRGPRF        0.818       0.521 stroma/muscle    1.02    0.983
+     CP        0.553       0.596        immune    1.09    0.873
+  GNAO1        0.708       0.453 stroma/muscle     NaN      NaN
+[2] PageRank top 10 genes (extended):
+  KRAS                         0.0251  (module7)
+  BRAF                         0.0154  (module7)
+  EGFR                         0.0154  (module7)
+  TYMS                         0.0154  (module7)
+  CA2                          0.0106  (diagnostic)
+  VEGFA                        0.0106  (module7)
+  TOP1                         0.0106  (module7)
+  PTGS2                        0.0106  (module7)
+  MYC                          0.0106  (module7)
+  SMAD7                        0.0106  (module7)
+[2] PageRank top 10 nodes, all kinds (extended):
+  epithelium                   0.1638  (compartment)
+  Colon adenocarcinoma         0.0547  (disease)
+  stroma/muscle                0.0477  (compartment)
+  KRAS                         0.0251  (gene)
+  Ulcerative colitis           0.0216  (disease)
+  EGFR-RAS-MAPK signaling      0.0215  (pathway)
+  Hematochezia                 0.0211  (phenotype)
+  Abdominal pain               0.0211  (phenotype)
+  Iron deficiency anemia       0.0211  (phenotype)
+  immune                       0.0167  (compartment)
+[2] extended communities: 12
+  0: n=24; diagnostic ['B3GALT5', 'PRPH', 'TSPAN7']; prognostic ['AC010973.2', 'AC016876.1', 'AL031777.1', 'AL162586.1', 'AL360181.1', 'AL645608.7', 'ANKRD24', 'AP003555.1', 'AP006621.3', 'ATP2A1', 'BANF1P2', 'ENO3', 'GABRD', 'IL20RB', 'KRT8P12', 'LINC02474', 'MC1R', 'MIR4713HG', 'RNF224', 'UPK3B']; module7 []; other ['epithelium']
+  1: n=12; diagnostic []; prognostic []; module7 ['BRAF', 'EGFR', 'KRAS']; other ['Adagrasib', 'BRAF V600E', 'Cetuximab', 'EGFR-RAS-MAPK signaling', 'Encorafenib', 'KRAS G12C', 'KRAS G12D', 'Panitumumab', 'Sotorasib']
+  2: n=12; diagnostic ['BCHE', 'CFL2', 'COLEC12', 'DES', 'GNAO1', 'GREM2', 'HSPB6', 'MRGPRF', 'PTN']; prognostic []; module7 ['MYH11']; other ['Smooth muscle contraction', 'stroma/muscle']
+  3: n=10; diagnostic []; prognostic []; module7 ['IL12B', 'IL23R']; other ['Abdominal pain', 'Colon adenocarcinoma', 'Constipation', 'Hematochezia', 'Iron deficiency anemia', 'Ulcerative colitis', 'Ustekinumab', 'Weight loss']
+  4: n=6; diagnostic []; prognostic []; module7 ['TOP1', 'TYMS']; other ['Capecitabine', 'Fluorouracil', 'Irinotecan', 'Nucleotide synthesis & DNA replication']
+  5: n=6; diagnostic ['CP', 'CR2']; prognostic []; module7 ['JAK2']; other ['Complement cascade', 'Tofacitinib', 'immune']
+  6: n=5; diagnostic []; prognostic []; module7 ['MYC', 'TCF7L2']; other ['WNT/beta-catenin signaling', 'rs11196172', 'rs6983267']
+  7: n=5; diagnostic []; prognostic []; module7 ['BMP4', 'SMAD7']; other ['TGF-beta/BMP signaling', 'rs4444235', 'rs4939827']
+  8: n=3; diagnostic []; prognostic []; module7 ['VEGFA']; other ['Bevacizumab', 'VEGF signaling / angiogenesis']
+  9: n=3; diagnostic []; prognostic []; module7 ['PTGS2']; other ['Aspirin', 'Prostaglandin synthesis']
+  10: n=3; diagnostic ['CA2']; prognostic []; module7 []; other ['Acetazolamide', 'Carbon dioxide hydration']
+  11: n=1; diagnostic []; prognostic []; module7 []; other ['neural']
+[2] Module 7 smooth-muscle community in the extended graph: NOT intact
+  CR2 -> community 5
+  Colon adenocarcinoma -> community 3
+  DES -> community 2
+  MYH11 -> community 2
+  Smooth muscle contraction -> community 2
+[2] figure: /Users/drashtibhanushali/biot6900/capstone/figures/knowledge_graph_compartments.png (dropped: all edges, all non-gene nodes; 1 genes without expression)
