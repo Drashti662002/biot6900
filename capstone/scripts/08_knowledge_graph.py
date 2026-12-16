@@ -30,17 +30,26 @@ np.random.seed(42)
 SIG15 = ["CA2", "DES", "PTN", "HSPB6", "BCHE", "CFL2", "GREM2", "PRPH",
          "TSPAN7", "B3GALT5", "CR2", "COLEC12", "MRGPRF", "CP", "GNAO1"]
 RHO_T = 0.40          # compartment threshold on Spearman rho (stated, fixed before running)
-PROVENANCE = ("Module 7 graph provenance: MIXED, mostly ILLUSTRATIVE (16/61 edges data-backed; "
-              "Reactome/ChEMBL/HPO edges hand-entered, not queried)")
+# Edge `source` labels that kg_provenance.md (section 2a) classifies as data-backed: a queried database or a
+# Module 2 output. Every other label (pharmacology, HPO, Reactome, ChEMBL, and the hand-assigned
+# SNP->gene edges labelled "GWAS Catalog (Module 6 PRS)") is hand-entered.
+DATA_BACKED_SOURCES = {"multi-omics (TCGA/CPTAC)", "somatic mutation (CPTAC)", "GWAS", "GWAS Catalog",
+                       "CPTAC somatic (Module 2)"}
 
 lines = []
 def log(*a):
     s = " ".join(str(x) for x in a); print(s); lines.append(s)
 
-log("[2] " + PROVENANCE)
-
 # ---- rebuild Module 7 exactly (Starter cell 14 / 16 logic, from the exported CSVs) ----------
 nodes = pd.read_csv(M7 / "nodes.csv"); edges = pd.read_csv(M7 / "edges.csv")
+n_data = int(edges["source"].isin(DATA_BACKED_SOURCES).sum())
+log("[2] provenance from edges.csv source labels: " + "; ".join(
+    f"{k} {v} ({'data-backed' if k in DATA_BACKED_SOURCES else 'hand-entered'})"
+    for k, v in edges["source"].value_counts().items()))
+PROVENANCE = (f"Module 7 graph provenance: MIXED, mostly ILLUSTRATIVE ({n_data}/{len(edges)} edges data-backed; "
+              "Reactome/ChEMBL/HPO edges hand-entered, not queried)")
+log(f"[2] data-backed edges: {n_data} of {len(edges)}; hand-entered: {len(edges) - n_data}")
+log("[2] " + PROVENANCE)
 G = nx.DiGraph()
 for r in nodes.to_dict("records"):
     G.add_node(r.pop("name"), **r)
@@ -120,11 +129,42 @@ log("[2] diagnostic 15:\n" + ct[ct["set"] == "diagnostic"][["gene", "rho_stromal
     "cox_hr", "cox_fdr"]].to_string(index=False, float_format=lambda v: f"{v:.3g}"))
 
 pr2 = nx.pagerank(H)
-log("[2] PageRank top 10 genes (extended):\n" + "\n".join(
-    f"  {n:28s} {v:.4f}  ({H.nodes[n].get('set')})" for n, v in sorted(((n, v) for n, v in pr2.items()
-    if H.nodes[n].get("kind") == "gene"), key=lambda t: -t[1])[:10]))
-log("[2] PageRank top 10 nodes, all kinds (extended):\n" + "\n".join(
-    f"  {n:28s} {v:.4f}  ({H.nodes[n].get('kind')})" for n, v in sorted(pr2.items(), key=lambda t: -t[1])[:10]))
+
+
+def tie_groups(items):
+    """Group (node, PageRank) pairs, highest first, into sets equal to 10 decimal places."""
+    groups = []
+    for n, v in sorted(items, key=lambda t: (-t[1], t[0])):
+        if groups and round(groups[-1][0], 10) == round(v, 10):
+            groups[-1][1].append(n)
+        else:
+            groups.append((v, [n]))
+    return groups
+
+
+def log_ranks(title, items, label, max_nodes=10):
+    """Print ranks from 1 until rank max_nodes is covered, printing any tied group whole.
+    No order is invented inside a tie: tied nodes are listed alphabetically."""
+    out, rank = [], 1
+    for v, ns in tie_groups(items):
+        if len(ns) == 1:
+            out.append(f"  rank {rank}: {ns[0]:28s} {v:.4f}  ({label(ns[0])})")
+        else:
+            out.append(f"  ranks {rank}-{rank + len(ns) - 1}: {len(ns)} nodes tie at {v:.4f} (listed "
+                       f"alphabetically, order within the tie is arbitrary): "
+                       + ", ".join(f"{n} ({label(n)})" for n in ns))
+        rank += len(ns)
+        if rank > max_nodes:
+            break
+    log(title + "\n" + "\n".join(out))
+
+
+pr2 = nx.pagerank(H)
+log_ranks("[2] PageRank, gene nodes (extended graph): ranks 1-4, then the whole group that holds rank 5",
+          [(n, v) for n, v in pr2.items() if H.nodes[n].get("kind") == "gene"],
+          lambda n: H.nodes[n].get("set"), max_nodes=5)
+log_ranks("[2] PageRank, all node kinds (extended graph): ranks 1 onward until at least 10 nodes, ties kept whole",
+          pr2.items(), lambda n: H.nodes[n].get("kind"))
 comms = greedy_modularity_communities(H.to_undirected())
 log(f"[2] extended communities: {len(comms)}")
 for i, c in enumerate(comms):

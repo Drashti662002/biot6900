@@ -99,7 +99,7 @@ if __name__ == "__main__":
     for name, x in scores_B.items():
         hr, lo, hi, p = cox1(tB, eB, x)
         c = concordance_index(tB, -x, eB)
-        log(f"[3]   {name}: HR {hr:.3f} (95% CI {lo:.3f}-{hi:.3f}), p = {p:.3g}, Harrell c = {c:.3f}")
+        log(f"[3]   {name}: HR {hr:.3f} (95% CI {lo:.3f}-{hi:.3f}), p = {p:.3g}, Harrell c = {c:.3f} (pre-specified direction: higher score = higher risk)")
     log(f"[3]   for reference, risk score in A (training half, optimistic): Harrell c = "
         f"{concordance_index(A['time'], -rA, A['event']):.3f}")
 

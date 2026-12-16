@@ -1,9 +1,12 @@
 [1] cohort: 455 patients, 102 events; sex column present: False -> sex omitted
 [1] stage raw values: {'Stage IIA': 136, 'Stage I': 74, 'Stage IIIB': 59, 'Stage IV': 46, 'Stage IIIC': 41, 'Stage II': 29, 'Stage III': 20, 'Stage IVA': 17, nan: 11, 'Stage IIB': 10, 'Stage IIIA': 8, 'Stage IVB': 2, 'Stage IIC': 1, 'Stage IA': 1}
-[1] stage coded ordinal I-IV (substages collapsed): {1.0: 75, 2.0: 176, 3.0: 128, 4.0: 65, nan: 11}
+[1] stage coded ordinal I-IV (substages collapsed), ALL 455 patients (includes the 2 staged patients missing age; not the complete-case counts): {1.0: 75, 2.0: 176, 3.0: 128, 4.0: 65, nan: 11}
+[1] staged patients missing age: {'TCGA-AD-6889': 'Stage IIA', 'TCGA-WS-AB45': 'Stage IIA'}
 [1] missing: stage 11, age 2, either 13
 [1] complete-case set: n = 442, events = 96 (full cohort 455 / 102; dropped 13 patients, 6 events)
-[1] models (stage per 1 level, age per 10 y, scores per 1 SD):
+[1] stage counts, COMPLETE CASES (used in every model): 75 / 174 / 128 / 65 = 442
+[1] age range, complete cases: 31.1869 to 89.9986 years
+[1] models (stage per 1 level, age per 10 y, scores per 1 SD; c_index = lifelines model concordance of the whole model, which follows the fitted HR direction):
                     model        term     HR  HR_lower95  HR_upper95         p  c_index
             1 stage alone   stage_ord  2.045       1.624       2.576 1.207e-09   0.6815
               2 age alone  age_per10y  1.318       1.102       1.576  0.002488   0.6098

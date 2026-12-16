@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from lifelines import CoxPHFitter
+from lifelines.utils import concordance_index
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "capstone/results"
@@ -37,7 +38,12 @@ for name, cov in models.items():
                      "p": s["p"], "c_index": cph.concordance_index_})
 out = pd.DataFrame(rows)
 out.to_csv(RES / "cox_purity_models.csv", index=False)
-log("[7] models:\n" + out.to_string(index=False, float_format=lambda v: f"{v:.4g}"))
+log("[7] models (c_index = lifelines model concordance, which follows the fitted HR direction):\n"
+    + out.to_string(index=False, float_format=lambda v: f"{v:.4g}"))
+c_pre = concordance_index(d["time"], -d["signature_z"], d["event"])
+log(f"[7] signature c-index, pre-specified direction (higher score = higher risk): {c_pre:.3f}. "
+    f"The model 3 c_index above ({fits['3 signature'].concordance_index_:.3f}) is its complement, because the fitted "
+    f"HR is below 1. Use {c_pre:.3f} for pre-specified performance.")
 
 b3 = fits["3 signature"].params_["signature_z"]; b4 = fits["4 signature + stromal"].params_["signature_z"]
 log(f"[7] signature coefficient: model 3 = {b3:.4f}, model 4 = {b4:.4f}; "

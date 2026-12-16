@@ -1,10 +1,10 @@
 [3] split (stratified on event, seed 42): A n=227, events=51; B n=228, events=51
-[3] half-A Cox scan: 18601 genes in 39 s; failures 0
+[3] half-A Cox scan: 18601 genes in 38 s; failures 0
 [3] top 50 in A: p 1.32e-06 .. 0.00033; HR>1 for 50; overlap with Phase 1 full-cohort top 100: 19
 [3] half B, no refitting (HR per 1 SD of each score in B):
-[3]   risk score (top 50, half-A coefficients): HR 1.130 (95% CI 0.858-1.488), p = 0.383, Harrell c = 0.552
-[3]   15-gene diagnostic signature: HR 1.022 (95% CI 0.770-1.355), p = 0.882, Harrell c = 0.534
-[3]   ESTIMATE stromal score: HR 0.919 (95% CI 0.699-1.209), p = 0.548, Harrell c = 0.464
+[3]   risk score (top 50, half-A coefficients): HR 1.130 (95% CI 0.858-1.488), p = 0.383, Harrell c = 0.552 (pre-specified direction: higher score = higher risk)
+[3]   15-gene diagnostic signature: HR 1.022 (95% CI 0.770-1.355), p = 0.882, Harrell c = 0.534 (pre-specified direction: higher score = higher risk)
+[3]   ESTIMATE stromal score: HR 0.919 (95% CI 0.699-1.209), p = 0.548, Harrell c = 0.464 (pre-specified direction: higher score = higher risk)
 [3]   for reference, risk score in A (training half, optimistic): Harrell c = 0.784
 [3] calibration model (fitted in A only): coef on score = 0.076; predicted 36-month event probability in B: median 0.171, range 0.013-0.992
 [3] calibration at 36 months, half-B score tertiles (calibration_points binning, KM observed):

@@ -1,3 +1,5 @@
+[2] provenance from edges.csv source labels: Reactome 15 (hand-entered); ChEMBL 13 (hand-entered); HPO 8 (hand-entered); pharmacology 5 (hand-entered); multi-omics (TCGA/CPTAC) 4 (data-backed); GWAS 4 (data-backed); GWAS Catalog (Module 6 PRS) 4 (hand-entered); CPTAC somatic (Module 2) 3 (data-backed); GWAS Catalog 3 (data-backed); somatic mutation (CPTAC) 2 (data-backed)
+[2] data-backed edges: 16 of 61; hand-entered: 45
 [2] Module 7 graph provenance: MIXED, mostly ILLUSTRATIVE (16/61 edges data-backed; Reactome/ChEMBL/HPO edges hand-entered, not queried)
 [2] rebuild: PageRank top node overall = Colon adenocarcinoma 0.1188; Module 7 printed gene nodes only
 [2] rebuild: 54 nodes, 61 edges (Module 7: 54 / 61); PageRank top gene KRAS 0.0377 (Module 7: KRAS 0.0377) -> REPRODUCED
@@ -28,28 +30,19 @@ COLEC12        0.863       0.688 stroma/muscle     1.1    0.851
  MRGPRF        0.818       0.521 stroma/muscle    1.02    0.983
      CP        0.553       0.596        immune    1.09    0.873
   GNAO1        0.708       0.453 stroma/muscle     NaN      NaN
-[2] PageRank top 10 genes (extended):
-  KRAS                         0.0251  (module7)
-  BRAF                         0.0154  (module7)
-  EGFR                         0.0154  (module7)
-  TYMS                         0.0154  (module7)
-  CA2                          0.0106  (diagnostic)
-  VEGFA                        0.0106  (module7)
-  TOP1                         0.0106  (module7)
-  PTGS2                        0.0106  (module7)
-  MYC                          0.0106  (module7)
-  SMAD7                        0.0106  (module7)
-[2] PageRank top 10 nodes, all kinds (extended):
-  epithelium                   0.1638  (compartment)
-  Colon adenocarcinoma         0.0547  (disease)
-  stroma/muscle                0.0477  (compartment)
-  KRAS                         0.0251  (gene)
-  Ulcerative colitis           0.0216  (disease)
-  EGFR-RAS-MAPK signaling      0.0215  (pathway)
-  Hematochezia                 0.0211  (phenotype)
-  Abdominal pain               0.0211  (phenotype)
-  Iron deficiency anemia       0.0211  (phenotype)
-  immune                       0.0167  (compartment)
+[2] PageRank, gene nodes (extended graph): ranks 1-4, then the whole group that holds rank 5
+  rank 1: KRAS                         0.0251  (module7)
+  ranks 2-4: 3 nodes tie at 0.0154 (listed alphabetically, order within the tie is arbitrary): BRAF (module7), EGFR (module7), TYMS (module7)
+  ranks 5-14: 10 nodes tie at 0.0106 (listed alphabetically, order within the tie is arbitrary): BMP4 (module7), CA2 (diagnostic), IL12B (module7), JAK2 (module7), MYC (module7), PTGS2 (module7), SMAD7 (module7), TCF7L2 (module7), TOP1 (module7), VEGFA (module7)
+[2] PageRank, all node kinds (extended graph): ranks 1 onward until at least 10 nodes, ties kept whole
+  rank 1: epithelium                   0.1638  (compartment)
+  rank 2: Colon adenocarcinoma         0.0547  (disease)
+  rank 3: stroma/muscle                0.0477  (compartment)
+  rank 4: KRAS                         0.0251  (gene)
+  rank 5: Ulcerative colitis           0.0216  (disease)
+  rank 6: EGFR-RAS-MAPK signaling      0.0215  (pathway)
+  ranks 7-9: 3 nodes tie at 0.0211 (listed alphabetically, order within the tie is arbitrary): Abdominal pain (phenotype), Hematochezia (phenotype), Iron deficiency anemia (phenotype)
+  rank 10: immune                       0.0167  (compartment)
 [2] extended communities: 12
   0: n=24; diagnostic ['B3GALT5', 'PRPH', 'TSPAN7']; prognostic ['AC010973.2', 'AC016876.1', 'AL031777.1', 'AL162586.1', 'AL360181.1', 'AL645608.7', 'ANKRD24', 'AP003555.1', 'AP006621.3', 'ATP2A1', 'BANF1P2', 'ENO3', 'GABRD', 'IL20RB', 'KRT8P12', 'LINC02474', 'MC1R', 'MIR4713HG', 'RNF224', 'UPK3B']; module7 []; other ['epithelium']
   1: n=12; diagnostic []; prognostic []; module7 ['BRAF', 'EGFR', 'KRAS']; other ['Adagrasib', 'BRAF V600E', 'Cetuximab', 'EGFR-RAS-MAPK signaling', 'Encorafenib', 'KRAS G12C', 'KRAS G12D', 'Panitumumab', 'Sotorasib']

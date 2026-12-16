@@ -32,12 +32,18 @@ log(f"[1] cohort: {len(d)} patients, {int(d['event'].sum())} events; sex column 
 roman = {"I": 1, "II": 2, "III": 3, "IV": 4}
 d["stage_ord"] = d["stage"].str.replace("Stage ", "", regex=False).str.rstrip("ABC").map(roman)
 log(f"[1] stage raw values: {coh['stage'].value_counts(dropna=False).to_dict()}")
-log(f"[1] stage coded ordinal I-IV (substages collapsed): {d['stage_ord'].value_counts(dropna=False).sort_index().to_dict()}")
+log(f"[1] stage coded ordinal I-IV (substages collapsed), ALL 455 patients (includes the 2 staged patients "
+    f"missing age; not the complete-case counts): {d['stage_ord'].value_counts(dropna=False).sort_index().to_dict()}")
+log(f"[1] staged patients missing age: {d.loc[d['age'].isna() & d['stage_ord'].notna(), 'stage'].to_dict()}")
 log(f"[1] missing: stage {int(d['stage_ord'].isna().sum())}, age {int(d['age'].isna().sum())}, "
     f"either {int((d['stage_ord'].isna() | d['age'].isna()).sum())}")
 cc = d.dropna(subset=["stage_ord", "age"]).copy()
 log(f"[1] complete-case set: n = {len(cc)}, events = {int(cc['event'].sum())} "
     f"(full cohort 455 / 102; dropped {455 - len(cc)} patients, {102 - int(cc['event'].sum())} events)")
+ccn = cc["stage_ord"].value_counts().sort_index()
+log(f"[1] stage counts, COMPLETE CASES (used in every model): "
+    + " / ".join(str(int(ccn[k])) for k in [1, 2, 3, 4]) + f" = {int(ccn.sum())}")
+log(f"[1] age range, complete cases: {cc['age'].min():.4f} to {cc['age'].max():.4f} years")
 cc["age_per10y"] = cc["age"] / 10
 for c in ["signature", "stromal", "immune"]:
     cc[c + "_z"] = (cc[c] - cc[c].mean()) / cc[c].std(ddof=0)
@@ -56,7 +62,8 @@ for name, cov in models.items():
                          HR_upper95=s["exp(coef) upper 95%"], p=s["p"], c_index=cph.concordance_index_))
 out = pd.DataFrame(rows)
 out.to_csv(RES / "stage_adjusted_models.csv", index=False)
-log("[1] models (stage per 1 level, age per 10 y, scores per 1 SD):\n"
+log("[1] models (stage per 1 level, age per 10 y, scores per 1 SD; c_index = lifelines model concordance of the "
+    "whole model, which follows the fitted HR direction):\n"
     + out.to_string(index=False, float_format=lambda v: f"{v:.4g}"))
 st = out[(out["model"] == "1 stage alone")].iloc[0]
 log(f"[1] stage check: HR {st['HR']:.2f} per stage, p = {st['p']:.3g} -> "

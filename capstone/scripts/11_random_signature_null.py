@@ -49,7 +49,8 @@ def evaluate(score):
 mine = -((coh[SIG15] - coh[SIG15].mean()) / coh[SIG15].std(ddof=0)).mean(axis=1).to_numpy()
 p_mine, c_mine = evaluate(mine)
 log(f"[2] my signature (Module 12 rule, 455 patients): log-rank p = {p_mine:.4f} (Module 12: 0.1024), "
-    f"c-index = {c_mine:.4f}")
+    f"c-index = {c_mine:.4f} (pre-specified direction, higher score = higher risk; lifelines' model "
+    f"concordance reports the complement, {1 - c_mine:.4f})")
 
 t0 = _time.time(); rows = []
 for i in range(N_SETS):

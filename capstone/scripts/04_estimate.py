@@ -27,6 +27,9 @@ for name in ["stromal", "immune"]:
     found = [g for g in gs if g in X.index]
     log(f"[6] {name} signature: {len(gs)} genes, {len(found)} found in the {X.shape[0]}-gene matrix; "
         f"missing: {sorted(set(gs) - set(found))}")
+    sig15 = ["CA2", "DES", "PTN", "HSPB6", "BCHE", "CFL2", "GREM2", "PRPH",
+             "TSPAN7", "B3GALT5", "CR2", "COLEC12", "MRGPRF", "CP", "GNAO1"]
+    log(f"[6] diagnostic 15 genes in the {name} signature: {sorted(set(sig15) & set(gs)) or 'none'}")
 
 sc = estimate_scores(X)
 sc.index.name = "patient"

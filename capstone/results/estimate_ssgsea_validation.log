@@ -1,0 +1,5 @@
+[6] ESTIMATE port vs the R package's own example output (estimate 1.0.13, R-Forge tarball estimate_1.0.13.tar.gz, inst/extdata: sample_input.txt -> filterCommonGenes -> sample_estimate.gct)
+stromal: max |mine - R package| = 7.05e-12 over 10 samples (10412 genes)
+immune: max |mine - R package| = 5.46e-12 over 10 samples (10412 genes)
+estimate: max |mine - R package| = 8.64e-12 over 10 samples (10412 genes)
+overall max |difference| = 8.64e-12

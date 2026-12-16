@@ -56,6 +56,12 @@ if __name__ == "__main__":
     mine = estimate_scores(x)
     ref = pd.read_csv(ext / "sample_estimate.gct", sep="\t", skiprows=2, index_col=0).drop(columns="Description").T
     ref.columns = ["stromal", "immune", "estimate", "purity"][: ref.shape[1]]
+    out = [f"[6] ESTIMATE port vs the R package's own example output (estimate 1.0.13, R-Forge tarball "
+           f"estimate_1.0.13.tar.gz, inst/extdata: sample_input.txt -> filterCommonGenes -> sample_estimate.gct)"]
+    diffs = {}
     for c in ["stromal", "immune", "estimate"]:
-        print(f"{c}: max |mine - R package| = {np.abs(mine[c] - ref[c].astype(float)).max():.2e} over {len(ref)} samples "
-              f"({x.shape[0]} genes)")
+        diffs[c] = np.abs(mine[c] - ref[c].astype(float)).max()
+        out.append(f"{c}: max |mine - R package| = {diffs[c]:.2e} over {len(ref)} samples ({x.shape[0]} genes)")
+    out.append(f"overall max |difference| = {max(diffs.values()):.2e}")
+    print("\n".join(out))
+    (Path(__file__).resolve().parents[1] / "results/estimate_ssgsea_validation.log").write_text("\n".join(out) + "\n")
