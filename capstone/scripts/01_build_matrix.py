@@ -71,8 +71,9 @@ log(f"[match] rule: aliquot barcode truncated to 12 chars (e.g. TCGA-AA-3521-01A
 log(f"[match] participants with >1 primary-tumour aliquot: {dups.nunique()} "
     f"({len(dups)} aliquots): {sorted(dups.index)}")
 
-# Resolve duplicates the way Module 12 did: average log2(TPM+1) across the
-# participant's primary-tumour aliquots (verified below against cohort.csv).
+# Resolve duplicates by averaging log2(TPM+1) across the participant's primary-tumour aliquots.
+# That Module 12 did the same is an inference, not read from its code: the result matches
+# cohort.csv to 4.44e-16 (checked below).
 for p_, grp in dups.groupby(dups):
     log(f"[match]   {p_}: {sorted(grp.index)} -> mean of log2(TPM+1) across aliquots")
 tum = tum.T.groupby(pid.values).mean().T
