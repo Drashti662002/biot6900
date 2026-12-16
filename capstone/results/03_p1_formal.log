@@ -1,0 +1,9 @@
+[5b] genes in Cox scan: 18601; diagnostic genes tested: 12
+[5b] median Cox rank of the 12 tested genes: 9315.0 (null expectation (n+1)/2 = 9301)
+[5b] Mann-Whitney U, two-sided, Cox p of the 12 vs all 18601 genes: U = 114814.0, p = 0.8631
+[5b] median Cox p: diagnostic 12 = 0.4479; all 18601 = 0.4470
+[5b] note: the comparison set (all genes) contains the 12, as specified
+[5b] 3 of 15 not testable (expression filter log2(TPM+1) > 1 in >= 25% of tumours):
+[5b]   BCHE: detected (log2(TPM+1) > 1, TPM > 1) in 20.2% of 455 tumours; any expression (> 0) in 92.3%; median log2(TPM+1) = 0.353
+[5b]   PRPH: detected (log2(TPM+1) > 1, TPM > 1) in 8.4% of 455 tumours; any expression (> 0) in 91.6%; median log2(TPM+1) = 0.235
+[5b]   GNAO1: detected (log2(TPM+1) > 1, TPM > 1) in 20.0% of 455 tumours; any expression (> 0) in 100.0%; median log2(TPM+1) = 0.491
