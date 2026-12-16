@@ -1,0 +1,8 @@
+[2] my signature (Module 12 rule, 455 patients): log-rank p = 0.1024 (Module 12: 0.1024), c-index = 0.4870
+[2] 1000 random 15-gene sets from 18601 filtered genes, seed 42: 6 s
+[2] null log-rank p: quantiles {0.05: 0.0573, 0.25: 0.2802, 0.5: 0.5065, 0.75: 0.7462, 0.95: 0.9535}; mean 0.5052
+[2] fraction p < 0.05: 0.044 (44/1000); fraction p < 0.1024 (mine): 0.096 (96/1000)
+[2] my signature's log-rank p sits at the 9.6th percentile of the null (share of random sets with p <= mine)
+[2] variant 1, pre-specified direction: null c-index quantiles {0.05: 0.4489, 0.5: 0.4991, 0.95: 0.545}; my c = 0.4870 at the 32.7th percentile
+[2] variant 2, direction-free max(c, 1-c): null quantiles {0.05: 0.5019, 0.5: 0.5192, 0.95: 0.5546}; mine = 0.5130 at the 35.0th percentile
+[2] figure: /Users/drashtibhanushali/biot6900/capstone/figures/random_signature_null_logrank.png
