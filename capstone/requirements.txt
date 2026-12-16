@@ -1,0 +1,10 @@
+# Capstone scripts only (capstone/scripts/*.py). Python 3.11 (developed on 3.11.16).
+# Versions are those installed in the biot6900 conda env where every result was produced.
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+lifelines==0.30.3
+scikit-learn==1.9.1
+matplotlib==3.11.2
+networkx==3.6.1
+pyarrow==26.0.1   # not imported directly; pandas needs it to read/write analysis_matrix.parquet

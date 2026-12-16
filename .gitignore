@@ -44,3 +44,6 @@ modules/module 6/part3_crc/build.log
 Neo4j-*.txt
 *.credentials
 ~$*
+
+# Capstone: tumour-only analysis matrix (82 MB), rebuilt by capstone/scripts/01_build_matrix.py in ~5 s
+capstone/data/analysis_matrix.parquet
