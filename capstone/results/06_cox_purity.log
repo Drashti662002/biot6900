@@ -1,0 +1,10 @@
+[7] n = 455, events = 102; predictors z-scored, HR per 1 SD
+[7] models:
+                model        term      coef     HR  HR_lower95  HR_upper95      p  c_index
+            1 stromal   stromal_z   0.06333  1.065      0.8812       1.288 0.5132   0.4983
+             2 immune    immune_z -0.001081 0.9989      0.8253       1.209 0.9911   0.5176
+          3 signature signature_z  -0.08538 0.9182      0.7619       1.106 0.3697    0.513
+4 signature + stromal signature_z  -0.08357 0.9198         0.7       1.209 0.5486   0.5127
+4 signature + stromal   stromal_z   0.00251  1.003      0.7599       1.323 0.9858   0.5127
+[7] signature coefficient: model 3 = -0.0854, model 4 = -0.0836; change = +0.0018 (+2.1% of |model 3 coef|)
+[7] signature-stromal Pearson r of z-scores = -0.722 (collinearity context for model 4)
