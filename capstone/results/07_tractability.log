@@ -1,0 +1,20 @@
+[1] embeddings: ESM C 300M (esmc_300m), provided precomputed in the Module 3 data pack; panel (1201, 960), proteome (20190, 960)
+[1] GATE Module 3 reproduction: training panel 1200 (15 held out), family-split AUROC (any_clinical) = 0.751; Module 3 printed 0.751 -> MATCH
+[1] scoring model: held out every scored gene present in the panel (4: ALOX12, CA2, NUDT17, UCN); training panel 1197; family-split AUROC (any_clinical) = 0.745 (same settings)
+[1] diagnostic15: 15 of 15 map to a proteome row; unmapped (0): none
+[1] prognostic100: 59 of 100 map to a proteome row; unmapped (41): AP003555.1, AL360181.1, AL645608.7, KRT8P12, BANF1P2, AL162586.1, LINC02474, AC010973.2, AC016876.1, AP006621.3, AL031777.1, MIR4713HG, ST6GALNAC4P1, AC133528.1, MIR210HG, AC018641.1, ZEB1-AS1, AC010378.1, AC010789.1, AL161669.1, AC114730.3, AL445645.1, TSPEAR-AS2, AC020891.2, AC002310.1, AC006128.1, TMEM198B, CD27-AS1, AC092143.3, MIR6835, AC021028.1, SNHG26, LINC01836, LINC00638, MIR210, AC004080.1, AC156455.1, SNORD93, AC105052.2, AC092687.3, JMJD7-PLA2G4B
+[1] p_sm: diagnostic mean 0.244 median 0.067 (n=15); prognostic mean 0.134 median 0.046 (n=59); proteome median 0.061 (n=20190); Mann-Whitney U = 520.0, p = 0.301
+[1] p_ab: diagnostic mean 0.088 median 0.025 (n=15); prognostic mean 0.032 median 0.004 (n=59); proteome median 0.002 (n=20190); Mann-Whitney U = 623.0, p = 0.0155
+[1] check: diagnostic p_sm vs Module 3 cell 10 (model trained with only the 15 held out): max |diff| = 0.051
+[1] top prognostic genes by p_sm:
+   gene  p_sm  p_ab
+ ATP2A1 0.902 0.000
+  GABRD 0.878 0.006
+ MAPK12 0.743 0.001
+    GSR 0.661 0.003
+PCOLCE2 0.553 0.646
+   DRD4 0.450 0.001
+   DPP7 0.388 0.229
+   ASB6 0.381 0.000
+[1] note: proteome background includes the training-panel proteins, scored in-sample
+[1] figure: /Users/drashtibhanushali/biot6900/capstone/figures/tractability_p_sm.png
