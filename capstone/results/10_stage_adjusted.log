@@ -1,0 +1,20 @@
+[1] cohort: 455 patients, 102 events; sex column present: False -> sex omitted
+[1] stage raw values: {'Stage IIA': 136, 'Stage I': 74, 'Stage IIIB': 59, 'Stage IV': 46, 'Stage IIIC': 41, 'Stage II': 29, 'Stage III': 20, 'Stage IVA': 17, nan: 11, 'Stage IIB': 10, 'Stage IIIA': 8, 'Stage IVB': 2, 'Stage IIC': 1, 'Stage IA': 1}
+[1] stage coded ordinal I-IV (substages collapsed): {1.0: 75, 2.0: 176, 3.0: 128, 4.0: 65, nan: 11}
+[1] missing: stage 11, age 2, either 13
+[1] complete-case set: n = 442, events = 96 (full cohort 455 / 102; dropped 13 patients, 6 events)
+[1] models (stage per 1 level, age per 10 y, scores per 1 SD):
+                    model        term     HR  HR_lower95  HR_upper95         p  c_index
+            1 stage alone   stage_ord  2.045       1.624       2.576 1.207e-09   0.6815
+              2 age alone  age_per10y  1.318       1.102       1.576  0.002488   0.6098
+  3 stromal + age + stage   stromal_z  1.016      0.8297       1.245    0.8749   0.7321
+  3 stromal + age + stage  age_per10y  1.468       1.226       1.757 2.982e-05   0.7321
+  3 stromal + age + stage   stage_ord  2.249       1.778       2.844 1.412e-11   0.7321
+4 signature + age + stage signature_z 0.9459      0.7789       1.149    0.5748   0.7346
+4 signature + age + stage  age_per10y  1.471       1.228       1.762 2.711e-05   0.7346
+4 signature + age + stage   stage_ord  2.239        1.77       2.834 1.908e-11   0.7346
+   5 immune + age + stage    immune_z  1.042       0.852       1.275    0.6884   0.7323
+   5 immune + age + stage  age_per10y  1.465       1.223       1.753 3.222e-05   0.7323
+   5 immune + age + stage   stage_ord  2.263       1.787       2.865 1.216e-11   0.7323
+[1] stage check: HR 2.05 per stage, p = 1.21e-09 -> strongly prognostic, as expected
+[1] n and deaths by stage (complete cases): 1: n=75, deaths=5, 2: n=174, deaths=28, 3: n=128, deaths=32, 4: n=65, deaths=31
