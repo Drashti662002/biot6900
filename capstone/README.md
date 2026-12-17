@@ -69,6 +69,7 @@ I also validated my ESTIMATE port against the R package's own example data. The 
 - `figures/` eight figures at 300 dpi
 - `audit/` the independent check script
 - `MODULE_INVENTORY.md` my survey of modules 1 to 12
+- `Capstone_Report.pdf` the written report
 
 ## What a fresh clone cannot run
 
